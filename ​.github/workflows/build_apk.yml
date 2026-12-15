@@ -19,14 +19,16 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
 
-    - name: Gradle ruxsatini berish
-      run: chmod +x gradlew
+    - name: Gradle o'rnatish
+      uses: gradle/actions/setup-gradle@v4
+      with:
+        gradle-version: '8.7'
 
     - name: APK yig'ish (Debug)
-      run: ./gradlew assembleDebug
+      run: gradle assembleDebug
 
     - name: Tayyor APK faylni saqlash
       uses: actions/upload-artifact@v4
       with:
-        name: MyVoiceAgent-APK
+        name: Agent-007-APK
         path: app/build/outputs/apk/debug/app-debug.apk
